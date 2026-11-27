@@ -1,33 +1,35 @@
 # John Pork Call (VST3)
 
-Two modes, switched with the **Call** dropdown:
+A phone-call effect plugin. It starts out **ringing** (your audio passes through
+untouched while the ringtone plays), then:
 
-- **Answer**: phone-speaker filter (400 Hz to 3.4 kHz), tanh grit, compression.
-- **Decline**: muffled (300 Hz to 900 Hz), bit/sample-rate crushed, quieter.
+- **Accept** (green): phone-speaker filter (400 Hz to 3.4 kHz), grit, compression.
+- **Decline** (red X): muffled, bit-crushed and quieter, like the line got cut.
+- **Hang up** (middle button): back to ringing.
 
-**Grit** controls the distortion amount.
+The **Intensity** knob sets how much distortion there is. The **Ringtone** switch
+turns the ringtone on or off. The Call / Intensity / Ringtone controls can all be
+automated in FL Studio.
 
-## Build (Windows)
+## Files
 
-1. Install Visual Studio 2022 (Desktop development with C++) and CMake.
-2. Open a terminal in this folder and download JUCE:
-   `git clone https://github.com/juce-framework/JUCE.git`
-3. Build:
-   `cmake -B build`
-   `cmake --build build --config Release`
-4. The VST3 is copied to `C:\Program Files\Common Files\VST3` automatically
-   (run the terminal as Administrator, or copy it from
-   `build\JohnPorkCall_artefacts\Release\VST3\` yourself).
-5. In FL Studio: Options > Manage plugins > Find plugins. Add "John Pork Call"
-   from the mixer slot dropdown (or Add > More plugins).
+- `background.png` is the call-screen picture, built into the plugin.
+- `ringtone.wav` is the ringtone, built into the plugin.
 
-## Build (Mac)
+To change either, replace the file with one of the same name and rebuild.
 
-Same steps with Xcode command line tools. The VST3 is copied to
-`~/Library/Audio/Plug-Ins/VST3`.
+## Build with GitHub (no installs)
 
-## Notes
+Upload every file in this folder to a GitHub repo, add `.github/workflows/build.yml`,
+run it from the Actions tab, and download the `JohnPorkCall-VST3` artifact.
 
-- Insert it on a mixer track with a voice or sample on it.
-- Automate the Call parameter in FL to flip between answer and decline.
-- Not tested in a build here, so expect to fix small compile errors if your JUCE version differs.
+## Build on your own PC (Windows)
+
+1. Install Visual Studio with the "Desktop development with C++" workload.
+2. In Developer PowerShell, in this folder: `git clone https://github.com/juce-framework/JUCE.git`
+3. `cmake -B build` then `cmake --build build --config Release`
+4. Copy `build\JohnPorkCall_artefacts\Release\VST3\John Pork Call.vst3` into
+   `C:\Program Files\Common Files\VST3`.
+5. In FL Studio: Options > Manage plugins > Find plugins.
+
+Not tested in a build here, so small compile errors are possible.
